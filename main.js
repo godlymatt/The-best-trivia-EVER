@@ -5,6 +5,13 @@ import { questions } from "./questions.js";
 const getElement = (selector) => document.querySelector(selector);
 
 document.addEventListener("DOMContentLoaded", () => {
+    let score = 0;
+
+    const questionCounter = document.getElement("question-counter");
+    const scoreDisplay = document.getElement("score-display");
+    const questionImage = document.getElement("question-image");
+    const questionText = document.getElement("question-text");
+    const quizFeedback = document.getElement("quiz-feedback");
 
     const answerButton = getElement("#quiz-form");
     const playAgainButton = getElement("#play-again-button");
