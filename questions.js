@@ -38,5 +38,40 @@ export const questions = [
         question: "What character did Shigeru Miyamoto create?",
         correct: "Mario",
         wrong: ["Sonic", "BomberMan", "QBert"]
+    },
+    {
+        question: "Where was Tetris made?",
+        correct: "Moscow",
+        wrong: ["Japan", "USA", "China"]
+    },
+    {
+        question: "What has Doom been run on?",
+        correct: "All the above",
+        wrong: ["Calculator", "Digital pregnancy test", "Treadmill"]
+    },
+    {
+        question: "What is the name of the main vampire in Castlevania?",
+        correct: "Alucard",
+        wrong: ["Dracula", "DIO", "Nosferatu"]
+    },
+    {
+        question: "What location in Pokemon Red and Green had a creepypasta about it?",
+        correct: "Lavender Town",
+        wrong: ["Pallet Town", "Pewter City", "Saffron City"]
+    },
+    {
+        question: "What is the name of the new companion you have in Super Mario RPG?",
+        correct: "Geno",
+        wrong: ["Waluigi", "Rosilina", "Kamek"]
+    },
+    {
+        question: "What is the name of the trainer in Punch Out?",
+        correct: "Doc",
+        wrong: ["Coach", "Strong Arm", "Rodney"]
+    },
+    {
+        question: "In the Metal Gear games what does Snake notoriously hide in?",
+        correct: "Box",
+        wrong: ["Barrel", "Bathtub", "Sewer"]
     }
 ]
