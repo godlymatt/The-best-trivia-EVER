@@ -24,7 +24,7 @@ export const questions = [
         image: "images/centipede.png"
     },
     {
-        questsion: "What system did the first Sonic the Hedgehog game come out on?",
+        question: "What system did the first Sonic the Hedgehog game come out on?",
         correct: "Sega Genesis",
         wrong: ["SNES", "Game Boy", "Sega Master System"],
         image: "images/sonic.png"
