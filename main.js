@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let resultsSection = document.getElementById("results-section");
 
     const answerButton = document.getElementById("submit-answer-btn");
-    const playAgainButton = document.getElementById("play-again-button");
+    const playAgainButton = document.getElementById("play-again-btn");
     const addQuestion = document.getElementById("add-question-form");
 
     let score = 0;
@@ -82,6 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 quizSection.classList.add('is-hidden');
                 resultsSection.classList.remove('is-hidden');
                 document.getElementById("final-score-text").textContent = `You answered ${score} out of 10 correctly!`;
+                playAgainButton.addEventListener("click", () => {
+                    console.log("click works");
+                    window.location.reload();
+                });
                 
             };
             if (checkedAnswer) {
@@ -91,30 +95,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    playAgainButton.addEventListener("click", () => {
-        console.log("click works");
-
-    });
+    
 
     addQuestion.addEventListener("submit", (evt) => {
         evt.preventDefault()
 
         const savedQuestions = JSON.parse(localStorage.getItem("customQuestions")) || [];
+        
         let customQuestion = document.getElementById("new-question").value;
         let optionA = document.getElementById("option-a").value;
         let optionB = document.getElementById("option-b").value;
         let optionC = document.getElementById("option-c").value;
         let optionD = document.getElementById("option-d").value;
+        let dropDown = document.getElementById("correct-answer").value;
+        console.log(optionA);
+        console.log(dropDown);
+        let questionlist = [optionA,optionB,optionC,optionD];
+
+        const getCorrect = () =>{
+            questionlist.forEach((v, i) => {
+            console.log(i)
+            if (dropDown == i) {
+                let correctAnswer = questionlist.splice(i, 1)
+                return correctAnswer;
+            }
+        })
+        }
+        
+        let correctAnswer = getCorrect();
+
         let customImage = document.getElementById("question-image-url");
 
         console.log("Submit works");
 
         let newQuestion = {
             question: customQuestion,
-            correct: "",
-            wrong: [],
+            correct: correctAnswer,
+            wrong: questionlist,
             image: customImage
         }
+
+        console.log(newQuestion);
+        
 
         savedQuestions.push(newQuestion);
         localStorage.setItem("customQuestions", JSON.stringify(savedQuestions));
