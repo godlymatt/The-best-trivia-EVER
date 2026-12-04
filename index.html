@@ -141,7 +141,7 @@
                         <label for="correct-answer">Correct Answer</label>
                         <div class="nes-select is-dark">
                             <select id="correct-answer">
-                                <option value="">-- Select Correct Option --</option>
+                                <option value="">Select Correct Option</option>
                                 <option value="0">Option A</option>
                                 <option value="1">Option B</option>
                                 <option value="2">Option C</option>
@@ -150,27 +150,23 @@
                         </div>
                     </div>
 
-                    <div class="nes-field">
-                        <label for="question-img-url">Image File / URL</label>
-                        <input type="text" id="question-img-url" class="nes-input is-dark"
-                            placeholder="images/default-retro.png" />
+                    <div class="form-actions">
+                        <button type="submit" class="nes-btn is-warning">
+                            SAVE TO MEMORY CARD
+                        </button>
                     </div>
                 </div>
 
                 <!-- Validation & Save Status Message -->
                 <p id="form-feedback" class="feedback-msg" aria-live="polite"></p>
 
-                <div class="form-actions">
-                    <button type="submit" class="nes-btn is-warning">
-                        SAVE TO MEMORY CARD
-                    </button>
-                </div>
             </form>
         </section>
     </main>
 
     <!-- Write your own JavaScript in script.js -->
     <script src="questions.js" type="module"></script>
+    <script src="trivia_lib.js" type="module"></script>
     <script src="main.js" type="module"></script>
 </body>
 

@@ -179,7 +179,15 @@ body {
     max-width: 100%;
 }
 
+#add-question-form .form-actions {
+    display: flex;
+    align-items: flex-end;
+    margin-top: 0;
+}
 
+#add-question-form .form-actions .nes-btn {
+    width: 100%;
+}
 
 .options-form-grid {
     display: grid;
