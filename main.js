@@ -31,6 +31,14 @@ document.addEventListener("DOMContentLoaded", () => {
         // console.log("Click works");
         // console.log(shuffledQuestions);
         evt.preventDefault();
+
+        let selectedAnswer = document.querySelector('input[name="answer"]:checked')
+        if (selectedAnswer) {
+            selectedAnswer.nextElementSibling.textContent
+        }
+
+        console.log(selectedAnswer.nextElementSibling.textContent);
+
         stage += 1;
         stageIndex += 1;
         questionText.textContent = shuffledQuestions[stageIndex - 1].question;
@@ -38,8 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
         questionCounter.textContent = `STAGE ${stage} / 10`
         answerButton.textContent = "LOCK IN ANSWER"
 
-        let answers = shuffledQuestions[stageIndex].wrong;
-        answers.push(shuffledQuestions[stageIndex].correct)
+        let answers = shuffledQuestions[stageIndex - 1].wrong;
+        answers.push(shuffledQuestions[stageIndex - 1].correct)
         let shuffledAnswers = shuffle(answers);
         console.log(shuffledAnswers);
         document.getElementById("choice-0").textContent = shuffledAnswers[0];
@@ -47,6 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("choice-2").textContent = shuffledAnswers[2];
         document.getElementById("choice-3").textContent = shuffledAnswers[3];
 
+        let checkedAnswer = document.querySelector('input[name="answer"]:checked')
+        if (checkedAnswer) {
+            checkedAnswer.checked = false;
+        }
     });
 
     /*playAgainButton.addEventListener("click", () => {
