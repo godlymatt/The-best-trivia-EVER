@@ -1,4 +1,6 @@
 /* Base Reset & Retro Console Background */
+/* AI-Generated - https://github.com/nostalgic-css/NES.css*/
+
 * {
     box-sizing: border-box;
 }
@@ -86,7 +88,7 @@ body {
 .image-frame img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     image-rendering: pixelated;
     color: #ffffff;
     font-size: 0.65rem;
