@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
             feedbackText.textContent = "You Must Select an Answer";
         } else if (!gameStarted) {
             gameStarted = true;
+            document.getElementById("answers-container").classList.remove("is-hidden");
             setupQuestion();
         }
         else {
@@ -121,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
             image: customImage
         }
 
-        // console.log(newQuestion);
+        console.log(newQuestion);
         savedQuestions.push(newQuestion);
         localStorage.setItem("customQuestions", JSON.stringify(savedQuestions));
     });
