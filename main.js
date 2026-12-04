@@ -2,6 +2,7 @@ import { questions as startingQuestions } from "./questions.js";
 
 "use strict";
 
+
 document.addEventListener("DOMContentLoaded", () => {
     let questions = startingQuestions
     function shuffle(questions) {
@@ -17,54 +18,83 @@ document.addEventListener("DOMContentLoaded", () => {
     let questionImage = document.getElementById("question-image");
     let questionText = document.getElementById("question-text");
     let feedbackText = document.getElementById("quiz-feedback");
+    let quizSection = document.getElementById("quiz-section");
+    let resultsSection = document.getElementById("results-section");
 
     const answerButton = document.getElementById("submit-answer-btn");
-    // const playAgainButton = document.getElementById("play-again-button");
+    const playAgainButton = document.getElementById("play-again-button");
     const addQuestion = document.getElementById("add-question-form");
 
     let score = 0;
-    let stageIndex = 0;
+    //let stageIndex = 0;
     let stage = 0;
+    let gameStarted = false;
     let shuffledQuestions = shuffle(questions);
 
-    answerButton.addEventListener("click", (evt) => {
-        // console.log("Click works");
-        // console.log(shuffledQuestions);
-        evt.preventDefault();
-
+    const checkAnswer = ()=> {
         let selectedAnswer = document.querySelector('input[name="answer"]:checked')
-        if (selectedAnswer) {
-            selectedAnswer.nextElementSibling.textContent
+        if (selectedAnswer.nextElementSibling.textContent == shuffledQuestions[stage].correct) {
+            score += 1;
+            scoreCounter.textContent = `SCORE: ${score}`;   
         }
-
         console.log(selectedAnswer.nextElementSibling.textContent);
+    }
 
-        stage += 1;
-        stageIndex += 1;
-        questionText.textContent = shuffledQuestions[stageIndex - 1].question;
-        questionImage.src = shuffledQuestions[stageIndex - 1].image;
-        questionCounter.textContent = `STAGE ${stage} / 10`
+    const setupQuestion = () => {
+        questionText.textContent = shuffledQuestions[stage].question;
+        questionImage.src = shuffledQuestions[stage].image;
+        questionCounter.textContent = `STAGE ${stage+1} / 10`
         answerButton.textContent = "LOCK IN ANSWER"
+        
+        // console.log(selectedAnswer.nextElementSibling.textContent);
 
-        let answers = shuffledQuestions[stageIndex - 1].wrong;
-        answers.push(shuffledQuestions[stageIndex - 1].correct)
+        let answers = shuffledQuestions[stage].wrong;
+        answers.push(shuffledQuestions[stage].correct)
         let shuffledAnswers = shuffle(answers);
         console.log(shuffledAnswers);
+        console.log(shuffledQuestions[stage].correct)
+        
         document.getElementById("choice-0").textContent = shuffledAnswers[0];
         document.getElementById("choice-1").textContent = shuffledAnswers[1];
         document.getElementById("choice-2").textContent = shuffledAnswers[2];
         document.getElementById("choice-3").textContent = shuffledAnswers[3];
 
+    }
+
+    answerButton.addEventListener("click", (evt) => {
+        // console.log("Click works");
+        // console.log(shuffledQuestions);
+        evt.preventDefault();
+        feedbackText.textContent = "";
         let checkedAnswer = document.querySelector('input[name="answer"]:checked')
-        if (checkedAnswer) {
-            checkedAnswer.checked = false;
+        if (!checkedAnswer && gameStarted ) {
+            feedbackText.textContent = "You Must Select an Answer";
+        } else if( !gameStarted) {
+            gameStarted = true;
+            setupQuestion();
+        } 
+        else {
+            checkAnswer();
+            stage += 1;
+            setupQuestion();
+            
+            if (stage >= 10) {
+                quizSection.classList.add('is-hidden');
+                resultsSection.classList.remove('is-hidden');
+                document.getElementById("final-score-text").textContent = `You answered ${score} out of 10 correctly!`;
+                
+            };
+            if (checkedAnswer) {
+                checkedAnswer.checked = false;
+            };
         }
+
     });
 
-    /*playAgainButton.addEventListener("click", () => {
+    playAgainButton.addEventListener("click", () => {
         console.log("click works");
 
-    });*/
+    });
 
     addQuestion.addEventListener("submit", (evt) => {
         evt.preventDefault()
