@@ -71,6 +71,12 @@ body {
     font-size: clamp(0.68rem, 1.8vw, 0.85rem);
 }
 
+.hearts-container {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
 /* Question Image Frame */
 .image-frame {
     width: 100%;

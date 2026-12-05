@@ -21,9 +21,9 @@
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <i class="nes-icon trophy is-medium"></i>
+            <i class="nes-icon trophy is-large"></i>
             <h1>RETRO GAME TRIVIA</h1>
-            <i class="nes-icon coin is-medium"></i>
+            <i class="nes-icon coin is-large"></i>
         </div>
         <p class="subtitle">10 RANDOM STAGES // INSERT A COIN TO PLAY</p>
     </header>
@@ -36,6 +36,11 @@
             <!-- HUD Bar: Question Progress & Live Score -->
             <div class="hud-bar">
                 <span id="question-counter" class="nes-text is-warning">STAGE 0 / 10</span>
+                <div id="hearts-display" class="hearts-container">
+                    <i class="nes-icon is-medium heart"></i>
+                    <i class="nes-icon is-medium heart"></i>
+                    <i class="nes-icon is-medium heart"></i>
+                </div>
                 <span id="score-display" class="nes-text is-success">SCORE: 0</span>
             </div>
 
@@ -50,6 +55,18 @@
             </h2>
 
             <!-- Answer Form (uses HTML form inputs instead of prompt/alert) -->
+            <section id="introMessage" class="nes-container is-dark">
+                <section class="message-list">
+                    <section class="message -left">
+                        <!-- Balloon -->
+                        <div class="nes-balloon from-left is-dark">
+                            <p>Make it to stage 10 to win! Run out of hearts and you lose!</p>
+                        </div>
+                        <i class="nes-octocat animate"></i>
+                    </section>
+                </section>
+            </section>
+
             <form id="quiz-form" novalidate>
                 <div id="answers-container" class="answers-grid is-hidden">
                     <!-- Your JS can either update these 4 labels/radios OR generate them dynamically -->
@@ -95,7 +112,7 @@
                 <p id="final-score-text" class="final-score nes-text is-warning">
                     You answered 0 out of 10 correctly!
                 </p>
-                <p id="rank-message" class="rank-text"> rank: 8-BIT ROOKIE </p>
+                <p id="rank-message" class="rank-text"> Rank: </p>
 
                 <button type="button" id="play-again-btn" class="nes-btn is-success">
                     PLAY AGAIN

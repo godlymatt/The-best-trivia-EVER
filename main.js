@@ -18,6 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const playAgainButton = document.getElementById("play-again-btn");
     const addQuestion = document.getElementById("add-question-form");
 
+    let hearts = document.querySelectorAll("#hearts-display .heart")
+    let lives = hearts.length
     let score = 0;
     let stage = 0;
     let gameStarted = false;
@@ -28,6 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (selectedAnswer.nextElementSibling.textContent == shuffledQuestions[stage].correct) {
             score += 1;
             scoreCounter.textContent = `SCORE: ${score}`;
+        } else {
+            lives -= 1;
+            if (lives >= 0) {
+                hearts[lives].classList.add("is-empty");
+            }
         }
         // console.log(selectedAnswer.nextElementSibling.textContent);
     }
@@ -62,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
             feedbackText.textContent = "You Must Select an Answer";
         } else if (!gameStarted) {
             gameStarted = true;
+            document.getElementById("introMessage").classList.add("is-hidden");
             document.getElementById("answers-container").classList.remove("is-hidden");
             setupQuestion();
         }
@@ -70,10 +78,27 @@ document.addEventListener("DOMContentLoaded", () => {
             stage += 1;
             setupQuestion();
 
-            if (stage >= 10) {
+            if (stage >= 10 || lives <= 0) {
                 quizSection.classList.add('is-hidden');
                 resultsSection.classList.remove('is-hidden');
                 document.getElementById("final-score-text").textContent = `You answered ${score} out of 10 correctly!`;
+                let rank = ""
+
+                if (score === 10) {
+                    rank = "PIXEL LEGEND";
+                } else if (score >= 8) {
+                    rank = "HIGH-SCORE HERO";
+                } else if (score >= 6) {
+                    rank = "ARCADE VETERAN";
+                } else if (score >= 4) {
+                    rank = "PIXEL SCOUT";
+                } else if (score >= 1) {
+                    rank = "8-BIT NOOB";
+                } else {
+                    rank = "BUTTON MASHER";
+                }
+                document.getElementById("rank-message").textContent = `Rank: ${rank}`
+
                 playAgainButton.addEventListener("click", () => {
                     console.log("click works");
                     window.location.reload();
