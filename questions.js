@@ -8,7 +8,7 @@ export const questions = [
     {
         question: "What is the first item that Link obtains in Zelda II: The Adventure of Link?",
         correct: "Candle",
-        wrong: ["Sword", "Bow", "AK-47"],
+        wrong: ["Sword", "Bow", "Stick"],
         image: "images/zelda2.png"
     },
     {
@@ -74,7 +74,7 @@ export const questions = [
     {
         question: "What is the name of the new companion you have in Super Mario RPG?",
         correct: "Geno",
-        wrong: ["Waluigi", "Rosilina", "Kamek"],
+        wrong: ["Goombella", "Rosilina", "Peach"],
         image: "images/marioRPG.png"
     },
     {
@@ -88,5 +88,95 @@ export const questions = [
         correct: "Box",
         wrong: ["Barrel", "Bathtub", "Sewer"],
         image: "images/metalGear.png"
+    },
+    {
+        question: "What is the name of the time-traveling machine the party uses in Chrono Trigger?",
+        correct: "Epoch",
+        wrong: ["Telepod", "BlackBird", "Mammon Machine"],
+        image: "images/chronoTrigger.png"
+    },
+    {
+        question: "What is the name of the final boss in Super Metroid?",
+        correct: "Mother Brain",
+        wrong: ["Draygon", "Ridley", "Dark Samus"],
+        image: "images/superMetroid.png"
+    },
+    {
+        question: "Which Star Fox teammate is famous for saying 'Do a barrel roll!'?",
+        correct: "Peppy Hare",
+        wrong: ["Falco Lombardi", "Slippy Toad", "General Pepper"],
+        image: "images/starFox.png"
+    },
+    {
+        question: "What is the name of the knight you play as in Ghouls 'n Ghosts?",
+        correct: "Sir Arthur",
+        wrong: ["Sir Lancelot", "Simon Belmont", "Sir Percival"],
+        image: "images/ghoulsGhosts.png"
+    },
+    {
+        question: "How does Ness save his progress in EarthBound?",
+        correct: "Calling his dad on the phone",
+        wrong: ["Sleeping at an inn", "Writing in a diary", "Talking to a bird"],
+        image: "images/earthbound.png"
+    },
+    {
+        question: "What is the name of the alien organization you fight in Contra?",
+        correct: "Red Falcon",
+        wrong: ["Shadaloo", "Black Viper", "Outer Heaven"],
+        image: "images/contra.png"
+    },
+    {
+        question: "What is the name of the iconic oversized sword wielded by Cloud in Final Fantasy VII?",
+        correct: "Buster Sword",
+        wrong: ["Masamune", "Gunblade", "Dragon Slayer"],
+        image: "images/FF7.png"
+    },
+    {
+        question: "What are the two parallel worlds Link travels between in A Link to the Past?",
+        correct: "Light World and Dark World",
+        wrong: ["Hyrule and Termina", "Sky and Surface", "Past and Future"],
+        image: "images/linkToThePast.png"
+    },
+    {
+        question: "How many pieces of the Triforce must Link collect in the original Legend of Zelda?",
+        correct: "8",
+        wrong: ["3", "6", "12"],
+        image: "images/zelda1.png"
+    },
+    {
+        question: "What is the name of the group of five bombers who capture White Bomberman in Super Bomberman 2?",
+        correct: "The Five Dastardly Bombers",
+        wrong: ["The Shadow Syndicate", "The Skull Squad", "The Iron Bombers"],
+        image: "images/superBomberman2.png"
+    },
+    {
+        question: "What is the name of the special forces unit that Chris Redfield belongs to?",
+        correct: "S.T.A.R.S.",
+        wrong: ["B.S.A.A.", "FOXHOUND", "U.B.C.S."],
+        image: "images/residentEvil.png"
+    },
+    {
+        question: "Who created Space Invaders in 1978 for Taito?",
+        correct: "Tomohiro Nishikado",
+        wrong: ["Toru Iwatani", "Shigeru Miyamoto", "Nolan Bushnell"],
+        image: "images/spaceInvaders.png"
+    },
+    {
+        question: "Which disease is most famously associated with wiping out party members in The Oregon Trail?",
+        correct: "Dysentery",
+        wrong: ["Scurvy", "Malaria", "Polio"],
+        image: "images/oregonTrail.png"
+    },
+    {
+        question: "Who is the mad scientist behind the Robot Masters in Mega Man 2?",
+        correct: "Dr. Wily",
+        wrong: ["Dr. Light", "Dr. Robotnik", "Dr. Cossack"],
+        image: "images/megaMan2.png"
+    },
+    {
+        question: "How many playable fighters are on the character select screen in the original 1992 Mortal Kombat?",
+        correct: "7",
+        wrong: ["6", "8", "12"],
+        image: "images/mortalKombat.png"
     }
 ]

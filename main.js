@@ -4,8 +4,44 @@ import { shuffle } from "./trivia_lib.js";
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-    let questions = startingQuestions
+    
+    const tracks = [
+        "music/mariorpg.mp3",
+        "music/punchout.mp3",
+        "music/sm64dire.mp3",
+        "music/ffVII.mp3"
+    ];
 
+    const randomIndex = Math.floor(Math.random() * 5);
+
+    if (randomIndex > 0) {
+        const bgm = new Audio(tracks[randomIndex - 1]);
+        bgm.loop = true;
+        bgm.volume = 0.4;
+
+        const startAudio = () => {
+        bgm.play()
+            .then(() => {
+            document.removeEventListener("click", startAudio);
+            document.removeEventListener("keydown", startAudio);
+            })
+            .catch(() => {
+            document.addEventListener("click", startAudio, { once: true });
+            document.addEventListener("keydown", startAudio, { once: true });
+            });
+        };
+
+        startAudio();
+    }
+    
+
+
+
+    const savedQuestions = JSON.parse(localStorage.getItem("customQuestions")) || [];
+    let customQuestion = document.getElementById("new-question").value;
+    
+    let questions = [...startingQuestions, ...savedQuestions];
+    
     let questionCounter = document.getElementById("question-counter");
     let scoreCounter = document.getElementById("score-display");
     let questionImage = document.getElementById("question-image");
@@ -13,10 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let feedbackText = document.getElementById("quiz-feedback");
     let quizSection = document.getElementById("quiz-section");
     let resultsSection = document.getElementById("results-section");
+    let formFeedback = document.getElementById("form-feedback");
 
     const answerButton = document.getElementById("submit-answer-btn");
     const playAgainButton = document.getElementById("play-again-btn");
-    const addQuestion = document.getElementById("add-question-form");
+    const addQuestion = document.getElementById("form-submit-button");
 
     let hearts = document.querySelectorAll("#hearts-display .heart")
     let lives = hearts.length
@@ -50,8 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
         let answers = shuffledQuestions[stage].wrong;
         answers.push(shuffledQuestions[stage].correct)
         let shuffledAnswers = shuffle(answers);
-        console.log(shuffledAnswers);
-        console.log(shuffledQuestions[stage].correct)
 
         document.getElementById("choice-0").textContent = shuffledAnswers[0];
         document.getElementById("choice-1").textContent = shuffledAnswers[1];
@@ -100,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("rank-message").textContent = `Rank: ${rank}`
 
                 playAgainButton.addEventListener("click", () => {
-                    console.log("click works");
                     window.location.reload();
                 });
             };
@@ -108,10 +142,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 checkedAnswer.checked = false;
             };
         }
+        console.log(questions);
     });
 
-    addQuestion.addEventListener("submit", (evt) => {
+    addQuestion.addEventListener("click", (evt) => {
         evt.preventDefault()
+
+        
 
         const savedQuestions = JSON.parse(localStorage.getItem("customQuestions")) || [];
 
@@ -122,33 +159,38 @@ document.addEventListener("DOMContentLoaded", () => {
         let optionD = document.getElementById("option-d").value;
         let dropDown = document.getElementById("correct-answer").value;
         let customImage = "images/customPlaceholder.png";
-        // console.log(optionA);
-        // console.log(dropDown);
 
-        let questionList = [optionA, optionB, optionC, optionD];
-        let correctAnswer = "";
-        let wrongAnswers = [];
+        
 
-        for (let i = 0; i < questionList.length; i++) {
-            if (i == dropDown) {
-                correctAnswer = questionList[i]
-            } else {
-                wrongAnswers.push(questionList[i])
+        if(optionA == "" || optionB == "" || optionC == "" || optionD == "" || customQuestion == "") {
+            formFeedback.textContent = "You must fill out all sections.";
+        } else if (dropDown == "") {
+            formFeedback.textContent = "Please select an answer to be correct.";
+        } else {
+            formFeedback.textContent = "";
+            
+            let questionList = [optionA, optionB, optionC, optionD];
+            let correctAnswer = "";
+            let wrongAnswers = [];
+
+            for (let i = 0; i < questionList.length; i++) {
+                if (i == dropDown) {
+                    correctAnswer = questionList[i]
+                } else {
+                    wrongAnswers.push(questionList[i])
+                }
             }
-        }
 
-        // console.log(dropDown);
-        // console.log(typeof dropDown);
-
-        let newQuestion = {
+            let newQuestion = {
             question: customQuestion,
             correct: correctAnswer,
             wrong: wrongAnswers,
             image: customImage
+            }
+            
+            savedQuestions.push(newQuestion);
+            localStorage.setItem("customQuestions", JSON.stringify(savedQuestions)); 
+            window.location.reload();
         }
-
-        console.log(newQuestion);
-        savedQuestions.push(newQuestion);
-        localStorage.setItem("customQuestions", JSON.stringify(savedQuestions));
     });
 });
