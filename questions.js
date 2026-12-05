@@ -1,8 +1,8 @@
 export const questions = [
     {
         question: "When did Super Mario 64 first release in North America?",
-        correct: "Sep. 29, 1996",
-        wrong: ["June 23, 1996", "Dec. 15, 1996", "Mar. 1, 1997"],
+        correct: "1996",
+        wrong: ["1995", "1994", "1997"],
         image: "images/mario64.png"
     },
     {

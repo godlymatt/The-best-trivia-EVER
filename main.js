@@ -4,44 +4,40 @@ import { shuffle } from "./trivia_lib.js";
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-    
+
     const tracks = [
         "music/mariorpg.mp3",
         "music/punchout.mp3",
         "music/sm64dire.mp3",
-        "music/ffVII.mp3"
+        "music/ffVII.mp3",
+        "music/Metroid.mp3",
+        "music/castlevania.mp3",
+        "music/zelda.mp3"
     ];
 
-    const randomIndex = Math.floor(Math.random() * 5);
-
+    const randomIndex = Math.floor(Math.random() * 7);
     if (randomIndex > 0) {
         const bgm = new Audio(tracks[randomIndex - 1]);
         bgm.loop = true;
-        bgm.volume = 0.4;
+        bgm.volume = 0.3;
 
         const startAudio = () => {
-        bgm.play()
-            .then(() => {
-            document.removeEventListener("click", startAudio);
-            document.removeEventListener("keydown", startAudio);
-            })
-            .catch(() => {
-            document.addEventListener("click", startAudio, { once: true });
-            document.addEventListener("keydown", startAudio, { once: true });
-            });
+            bgm.play()
+                .then(() => {
+                    document.removeEventListener("click", startAudio);
+                    document.removeEventListener("keydown", startAudio);
+                })
+                .catch(() => {
+                    document.addEventListener("click", startAudio, { once: true });
+                    document.addEventListener("keydown", startAudio, { once: true });
+                });
         };
-
         startAudio();
     }
-    
-
-
 
     const savedQuestions = JSON.parse(localStorage.getItem("customQuestions")) || [];
-    let customQuestion = document.getElementById("new-question").value;
-    
     let questions = [...startingQuestions, ...savedQuestions];
-    
+
     let questionCounter = document.getElementById("question-counter");
     let scoreCounter = document.getElementById("score-display");
     let questionImage = document.getElementById("question-image");
@@ -73,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 hearts[lives].classList.add("is-empty");
             }
         }
-        // console.log(selectedAnswer.nextElementSibling.textContent);
     }
 
     const setupQuestion = () => {
@@ -81,8 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
         questionImage.src = shuffledQuestions[stage].image;
         questionCounter.textContent = `STAGE ${stage + 1} / 10`
         answerButton.textContent = "LOCK IN ANSWER"
-
-        // console.log(selectedAnswer.nextElementSibling.textContent);
 
         let answers = shuffledQuestions[stage].wrong;
         answers.push(shuffledQuestions[stage].correct)
@@ -95,8 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     answerButton.addEventListener("click", (evt) => {
-        // console.log("Click works");
-        // console.log(shuffledQuestions);
         evt.preventDefault();
         feedbackText.textContent = "";
         let checkedAnswer = document.querySelector('input[name="answer"]:checked')
@@ -142,13 +133,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 checkedAnswer.checked = false;
             };
         }
-        console.log(questions);
     });
 
     addQuestion.addEventListener("click", (evt) => {
         evt.preventDefault()
 
-        
+
 
         const savedQuestions = JSON.parse(localStorage.getItem("customQuestions")) || [];
 
@@ -160,15 +150,15 @@ document.addEventListener("DOMContentLoaded", () => {
         let dropDown = document.getElementById("correct-answer").value;
         let customImage = "images/customPlaceholder.png";
 
-        
 
-        if(optionA == "" || optionB == "" || optionC == "" || optionD == "" || customQuestion == "") {
+
+        if (optionA == "" || optionB == "" || optionC == "" || optionD == "" || customQuestion == "") {
             formFeedback.textContent = "You must fill out all sections.";
         } else if (dropDown == "") {
             formFeedback.textContent = "Please select an answer to be correct.";
         } else {
             formFeedback.textContent = "";
-            
+
             let questionList = [optionA, optionB, optionC, optionD];
             let correctAnswer = "";
             let wrongAnswers = [];
@@ -182,14 +172,14 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             let newQuestion = {
-            question: customQuestion,
-            correct: correctAnswer,
-            wrong: wrongAnswers,
-            image: customImage
+                question: customQuestion,
+                correct: correctAnswer,
+                wrong: wrongAnswers,
+                image: customImage
             }
-            
+
             savedQuestions.push(newQuestion);
-            localStorage.setItem("customQuestions", JSON.stringify(savedQuestions)); 
+            localStorage.setItem("customQuestions", JSON.stringify(savedQuestions));
             window.location.reload();
         }
     });
